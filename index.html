@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Raksha Bandhan</title>
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #fff0f5, #e3f2fd);
+        text-align: center;
+        color: #333;
+        overflow-x: hidden;
+        margin: 0;
+        padding: 0;
+    }
+    h1 {
+        color: #ff4d6d;
+        font-size: 2.5em;
+        margin-top: 30px;
+    }
+    p {
+        font-size: 1.2em;
+        max-width: 650px;
+        margin: 20px auto;
+        line-height: 1.6;
+    }
+    .heart {
+        position: absolute;
+        font-size: 24px;
+        animation: floatUp 5s linear infinite;
+        opacity: 0.8;
+    }
+    @keyframes floatUp {
+        0% { transform: translateY(100vh) scale(1); opacity: 0.8; }
+        100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+    }
+    .rakhi {
+        margin-top: 20px;
+        width: 140px;
+        animation: rotate 4s linear infinite;
+    }
+    @keyframes rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+    button {
+        background: #ff80ab;
+        border: none;
+        padding: 12px 20px;
+        margin: 10px;
+        font-size: 1.1em;
+        border-radius: 25px;
+        cursor: pointer;
+        color: white;
+        transition: 0.3s;
+    }
+    button:hover {
+        background: #ff4d6d;
+        transform: scale(1.05);
+    }
+    #message-box {
+        background: rgba(255, 255, 255, 0.8);
+        padding: 15px;
+        border-radius: 15px;
+        margin-top: 20px;
+        font-size: 1.2em;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+        min-height: 50px;
+    }
+    footer {
+        margin-top: 40px;
+        padding: 10px;
+        background: rgba(255, 182, 193, 0.3);
+        color: #555;
+    }
+</style>
+</head>
+<body>
+
+<h1>💖 Happy Raksha Bandhan, Nancy & Kisso! 💖</h1>
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Rakhi.jpg/320px-Rakhi.jpg" class="rakhi" alt="Rakhi">
+
+<p>
+Hey <b>Nancy 💖</b> & <b>Kisso 😘</b>,  
+Bhaiya loves you more than chocolate, ice cream, and video games combined!  
+Click the buttons below for some surprises ⬇️
+</p>
+
+<!-- Buttons -->
+<button onclick="showMessage()">💌 Click for a Surprise</button>
+<button onclick="showMessage()">🎁 Another Surprise</button>
+<button onclick="showMessage()">🍭 One More!</button>
+
+<!-- Message Display -->
+<div id="message-box">Your special message will appear here!</div>
+
+<footer>Made with ❤️ by Your Forever Bhaiya</footer>
+
+<script>
+    // Floating emojis
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        const emojis = ["💖", "🪢", "💕", "🐼", "😘", "🎀"];
+        heart.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }
+    setInterval(createHeart, 300);
+
+    // Messages list (Nancy & Kisso only)
+    const messages = [
+        "Nancy 💖, you’re the sparkle in my life! ✨",
+        "Kisso 😘, you’re my cutest little troublemaker!",
+        "Nancy 💖, your smile is my favorite sunshine ☀️",
+        "Kisso 😘, sending you a big bear hug 🐻",
+        "Nancy 💖 & Kisso 😘, Bhaiya will always protect you! 🛡️",
+        "Nancy 💖, you’re my princess 👑",
+        "Kisso 😘, you’re my little cupcake 🧁"
+    ];
+
+    // Show random message
+    function showMessage() {
+        const randomIndex = Math.floor(Math.random() * messages.length);
+        document.getElementById("message-box").innerHTML = messages[randomIndex];
+    }
+</script>
+
+</body>
+</html>
